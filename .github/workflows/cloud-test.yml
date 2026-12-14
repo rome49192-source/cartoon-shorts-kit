@@ -26,12 +26,12 @@ jobs:
       - run: npx remotion browser ensure
       - run: npm run check
       - run: npm run check:template
-      - run: npx remotion still shorts/_template/index.ts TemplateShort out/template_test.png --frame=60 --scale=0.5 --gl=swangle --timeout=120000
       - run: npm run typecheck
       - run: npx remotion still shorts/_template/index.ts TemplateShort out/template_test.png --frame=60 --scale=0.5 --gl=swangle --timeout=120000
+      - run: npm run render:template
       - uses: actions/upload-artifact@v4
         if: always()
         with:
           name: cloud-build-output
           path: out/
-          if-no-files-found: template
+          if-no-files-found: ignore
