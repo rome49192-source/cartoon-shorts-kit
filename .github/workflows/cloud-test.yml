@@ -1,0 +1,36 @@
+name: Cloud Build Test
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - name: Install Linux dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libnss3 libdbus-1-3 libatk1.0-0 libgbm-dev libasound2t64 libxrandr2 libxkbcommon-dev libxfixes3 libxcomposite1 libxdamage1 libatk-bridge2.0-0 libpango-1.0-0 libcairo2 libcups2
+      - run: npm ci
+      - run: npm run fetch-assets
+      - run: npx remotion browser ensure
+      - run: npm run check
+      - run: npm run check:template
+      - run: npm run typecheck
+      - run: npm run still:template
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: cloud-build-output
+          path: out/
+          if-no-files-found: ignore
