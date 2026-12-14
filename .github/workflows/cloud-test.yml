@@ -27,7 +27,7 @@ jobs:
       - run: npm run check
       - run: npm run check:template
       - run: npm run typecheck
-      - run: npm run still:template
+      - run: npx remotion still shorts/_template/index.ts TemplateShort out/template_test.png --frame=60 --scale=0.5 --gl=swangle --timeout=120000
       - uses: actions/upload-artifact@v4
         if: always()
         with:
